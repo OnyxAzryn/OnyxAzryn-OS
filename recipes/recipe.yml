@@ -47,7 +47,7 @@ modules:
         - cosmic-desktop
         - gcc
         - gparted
-        - openssl3-lib
+        - openssl3-libs
         - quickshell
         - wireshark
         - zsh
