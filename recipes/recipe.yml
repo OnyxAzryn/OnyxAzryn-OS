@@ -29,14 +29,14 @@ modules:
       packages:
         # DE/Dependencies
         #- cosmic-desktop
-        #- dbus-daemon
-        #- dbus-tools
-        #- dbus-x11
-        #- gcr3
-        #- gcr3-base
-        #- gnome-keyring
-        #- gnome-keyring-pam
-        #- system-config-printer
+        - dbus-daemon
+        - dbus-tools
+        - dbus-x11
+        - gcr3
+        - gcr3-base
+        - gnome-keyring
+        - gnome-keyring-pam
+        - system-config-printer
         # Kernel
         - cachyos-settings
         - kernel-cachyos-znver4-lto
