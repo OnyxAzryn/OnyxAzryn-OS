@@ -6,7 +6,7 @@ name: onyxazryn-os
 description: OnyxAzryn OS
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image:  ghcr.io/ublue-os/base-main
+base-image:  ghcr.io/blue-build/base-images/fedora-cosmic
 image-version: 45 # You can pin to a specific version of Fedora as well
 
 # module configuration, executed in order
@@ -23,20 +23,20 @@ modules:
        - https://packages.microsoft.com/yumrepos/vscode/config.repo
       copr:
         - bieszczaders/kernel-cachyos-addons
-        - ryanabx/cosmic-epoch
+        #- ryanabx/cosmic-epoch
         - uhdbits/kernel-cachyos-znver4-lto
     install:
       packages:
         # DE/Dependencies
-        - cosmic-desktop
-        - dbus-daemon
-        - dbus-tools
-        - dbus-x11
-        - gcr3
-        - gcr3-base
-        - gnome-keyring
-        - gnome-keyring-pam
-        - system-config-printer
+        #- cosmic-desktop
+        #- dbus-daemon
+        #- dbus-tools
+        #- dbus-x11
+        #- gcr3
+        #- gcr3-base
+        #- gnome-keyring
+        #- gnome-keyring-pam
+        #- system-config-printer
         # Kernel
         - cachyos-settings
         - kernel-cachyos-znver4-lto
@@ -44,7 +44,7 @@ modules:
         - scx-scheds
         # Software
         - code
-        - cosmic-desktop
+        #- cosmic-desktop
         - gcc
         - gparted
         - openssl3-libs
@@ -66,13 +66,13 @@ modules:
         - systemd-oomd-defaults
         - zram-generator-defaults
 
-  - type: default-flatpaks
-    configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
-        scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
-      - scope: user # Also add Flathub user repo, but no user packages
+  #- type: default-flatpaks
+  #  configurations:
+  #    - notify: true # Send notification after install/uninstall is finished (true/false)
+  #      scope: system
+  #      # If no repo information is specified, Flathub will be used by default
+  #      install: # system flatpaks we want all users to have and not remove
+  #        - org.mozilla.firefox
+  #    - scope: user # Also add Flathub user repo, but no user packages
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
